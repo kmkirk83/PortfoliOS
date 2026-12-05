@@ -1,0 +1,8 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {}
+}gh repo list kmkirk83 --limit 100 --json nameWithOwner \
+  --jq '.[].nameWithOwner' |
+while IFS= read -r repo; do
+  gh repo clone "$repo" "${repo#*/}"
+done
