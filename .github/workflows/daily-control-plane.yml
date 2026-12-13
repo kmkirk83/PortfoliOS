@@ -1,0 +1,36 @@
+name: Daily PortfoliOS Scheduler
+
+on:
+  schedule:
+    - cron: "15 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolios-daily-scheduler
+  cancel-in-progress: false
+
+jobs:
+  enqueue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate scheduler configuration
+        env:
+          CONTROL_PLANE_URL: ${{ secrets.CONTROL_PLANE_URL }}
+          CONTROL_TOKEN: ${{ secrets.PORTFOLIOS_CONTROL_TOKEN }}
+        run: |
+          test -n "$CONTROL_PLANE_URL" || { echo "::error::Missing CONTROL_PLANE_URL secret"; exit 1; }
+          test -n "$CONTROL_TOKEN" || { echo "::error::Missing PORTFOLIOS_CONTROL_TOKEN secret"; exit 1; }
+      - name: Enqueue daily portfolio scan
+        env:
+          CONTROL_PLANE_URL: ${{ secrets.CONTROL_PLANE_URL }}
+          CONTROL_TOKEN: ${{ secrets.PORTFOLIOS_CONTROL_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -X POST "${CONTROL_PLANE_URL%/}/api/runs" \
+            -H "Authorization: Bearer $CONTROL_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"trigger":"github-actions-schedule","scope":{"affiliations":["owner","collaborator","organization_member"],"default_branches_only":true}}'

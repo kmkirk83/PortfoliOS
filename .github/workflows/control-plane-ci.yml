@@ -1,0 +1,30 @@
+name: PortfoliOS Control Plane CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feat/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Syntax checks
+        run: |
+          node --check src/server.mjs
+          node --check src/db.mjs
+          node --check src/migrate.mjs
+          node --check src/security.mjs
+      - name: Unit tests
+        run: npm test
