@@ -1,0 +1,94 @@
+name: Portfolio Engineering Worker
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Persistent PortfoliOS job ID
+        required: true
+        type: string
+      repository:
+        description: Target owner/repository
+        required: true
+        type: string
+      task:
+        description: Work type
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  engineer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Validate target
+        env:
+          TARGET: ${{ inputs.repository }}
+          OWNER: ${{ vars.GITHUB_OWNER }}
+        run: |
+          [[ "$TARGET" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || exit 1
+          [[ "${TARGET%%/*}" == "$OWNER" ]] || { echo "Target must belong to configured owner"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repository }}
+          token: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+          path: target
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install coding agent
+        run: pip install aider-chat
+      - name: Create isolated branch
+        working-directory: target
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          git config user.name "PortfoliOS Engineering Bot"
+          git config user.email "portfolios-bot@users.noreply.github.com"
+          git switch -c "portfolios/job-${JOB_ID}"
+      - name: Run coding agent
+        working-directory: target
+        env:
+          OPENAI_API_KEY: ${{ secrets.AI_API_KEY }}
+          OPENAI_API_BASE: ${{ vars.AI_API_BASE }}
+          AIDER_MODEL: ${{ vars.AI_MODEL }}
+          TASK_KIND: ${{ inputs.task }}
+        run: |
+          test -n "$OPENAI_API_KEY"
+          test -n "$AIDER_MODEL"
+          aider --yes --no-auto-commits --message "Act as a senior engineer. Inspect repository instructions first. Identify and implement one small, high-value, well-scoped completion for task category: $TASK_KIND. Preserve architecture and existing behavior. Add regression tests. Never edit secrets, CI permissions, deployment credentials, or unrelated files. Do not claim tests passed unless executed. If no safe change is justified, explain why and make no changes."
+      - name: Validate changes
+        working-directory: target
+        run: |
+          if [ -f package.json ]; then
+            npm ci
+            node -e "const p=require('./package.json'); console.log(p.scripts||{})"
+            npm test --if-present
+            npm run lint --if-present
+            npm run typecheck --if-present
+          elif [ -f pyproject.toml ] || [ -f requirements.txt ]; then
+            python -m compileall .
+            if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+            if grep -q pytest requirements.txt 2>/dev/null; then pytest -q; fi
+          fi
+      - name: Commit and push proposed changes
+        id: changes
+        working-directory: target
+        env:
+          TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git add -A
+          git commit -m "feat: autonomous portfolio completion job ${JOB_ID}"
+          git push "https://x-access-token:${TOKEN}@github.com/${{ inputs.repository }}.git" HEAD
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open draft pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+          TARGET: ${{ inputs.repository }}
+          JOB_ID: ${{ inputs.job_id }}
+        run: gh pr create --repo "$TARGET" --base "$(git -C target remote show origin | sed -n '/HEAD branch/s/.*: //p')" --head "portfolios/job-${JOB_ID}" --draft --title "Autonomous completion: job ${JOB_ID}" --body "Automated proposal from PortfoliOS. Review the diff and CI results before merging."
