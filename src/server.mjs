@@ -1,14 +1,12 @@
 import http from "node:http";
-import { timingSafeEqual } from "node:crypto";
+import { hasBearerToken } from "./security.mjs";
 import { pool } from "./db.mjs";
 
 const port = Number(process.env.PORT || 8080);
 const maxBodyBytes = 64 * 1024;
 
 function authorized(req, secret) {
-  const supplied = req.headers.authorization?.replace(/^Bearer\s+/i, "") || "";
-  if (!secret || supplied.length !== secret.length) return false;
-  return timingSafeEqual(Buffer.from(supplied), Buffer.from(secret));
+  return hasBearerToken(req.headers.authorization, secret);
 }
 
 async function readJson(req) {
