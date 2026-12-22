@@ -1,10 +1,36 @@
 // PortfolioOS control-plane schema. CredentialReferences store pointers only, never secrets.
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
 
-enum ProjectStatus { ACTIVE PARKED BLOCKED ARCHIVED UNTRIAGED }
-enum TaskStatus { QUEUED ASSIGNED RUNNING SUCCEEDED FAILED BLOCKED CANCELLED }
-enum RunStatus { QUEUED RUNNING SUCCEEDED FAILED TIMED_OUT DEAD_LETTER }
+enum ProjectStatus {
+  ACTIVE
+  PARKED
+  BLOCKED
+  ARCHIVED
+  UNTRIAGED
+}
+enum TaskStatus {
+  QUEUED
+  ASSIGNED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  BLOCKED
+  CANCELLED
+}
+enum RunStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  TIMED_OUT
+  DEAD_LETTER
+}
 
 model Organization {
   id String @id @default(cuid())
