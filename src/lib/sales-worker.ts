@@ -1,11 +1,12 @@
 import { getPrisma } from "@/lib/db";
 import { assessSaleCandidate, makeListingDraft } from "@/lib/sales";
 import registry from "@/data/registry.json";
+import { GitHubAdapter } from "@/lib/github";
 
 export async function scanSalesPortfolio() {
   const prisma = await getPrisma() as any;
   if (!prisma) throw new Error("Database is not configured. Set DATABASE_URL and run npm run db:migrate.");
-  const candidates = registry.map(assessSaleCandidate).filter(Boolean);
+  const github = new GitHubAdapter();\n  const liveRepos = github.configured ? await github.listPortfolioRepositories() : null;\n  const source = liveRepos?.length ? liveRepos.map(repo => ({ name: repo.name, url: repo.url, language: repo.language, private: repo.isPrivate, description: repo.description, updatedAt: repo.updatedAt, isFork: repo.isFork, archived: repo.archived })) : registry;\n  const candidates = source.map(assessSaleCandidate).filter(Boolean);
   let scanned = 0;
   for (const candidate of candidates) {
     if (!candidate) continue;
@@ -21,5 +22,5 @@ export async function scanSalesPortfolio() {
     scanned++;
   }
   await prisma.auditEvent.create({ data: { actor: "sales-engine", action: "SALES_PORTFOLIO_SCAN", target: "portfolio", detail: { scanned } } });
-  return { scanned, status: "completed" as const };
+  return { scanned, source: liveRepos?.length ? "live-github-affiliation-inventory" : "bundled-registry-fallback", status: "completed" as const };
 }
