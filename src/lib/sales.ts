@@ -7,8 +7,9 @@ export type SaleCandidate = {
 };
 
 const EXCLUDED = new Set(["PortfoliOS", "kmkirk83", "fork", "CartVerity"]);
-export function assessSaleCandidate(repo: (typeof registry)[number]): SaleCandidate | null {
-  if (EXCLUDED.has(repo.name) || repo.status.includes("DUPLICATE") || repo.status.includes("ARCHIVED")) return null;
+export type SaleRepoInput = { name: string; url: string; language: string | null; private: boolean; description: string | null; updatedAt: string; status?: string; isFork?: boolean; archived?: boolean };
+export function assessSaleCandidate(repo: SaleRepoInput): SaleCandidate | null {
+  if (EXCLUDED.has(repo.name) || repo.isFork || repo.archived || repo.status?.includes("DUPLICATE") || repo.status?.includes("ARCHIVED")) return null;
   const blockers = [
     "Ownership and transferable intellectual-property rights have not been verified.",
     "Revenue, profit, and customer metrics have not been supplied or independently verified.",
