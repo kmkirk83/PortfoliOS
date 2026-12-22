@@ -1,0 +1,14 @@
+# Global Execution Queue
+
+Ordered; top item is next. Updated 2026-12-22.
+
+| # | Project | Task | Owner | Gate |
+|---|---|---|---|---|
+| 1 | Kyzen | Configure one live LLM provider key; run first real measurement; capture evidence | Operator (key) + agent | Credential |
+| 2 | Kyzen | Execute demand test from PR #70 | Agent | None |
+| 3 | Nail'd Nails | Create Shopify store; install Loop; recreate tiers | Operator (billing) + agent | Account/billing |
+| 4 | CartVerity | Stripe keys; publish; daily scan on | Operator (keys) + agent | Credential |
+| 5 | Kyzen | #78: merge main, resolve 9 conflicts, CI green, preview QA | Agent | Approval cards |
+| 6 | PortfolioOS | Provision Postgres; migrate; deploy dashboard+worker | Operator (DB) + agent | Credential |
+| 7 | Portfolio | Triage UNTRIAGED repos; archive duplicates | Agent + operator sign-off | Sign-off |
+| 8 | Kyzen | Executor guardrails: PR-only, no direct main pushes; delete dead Auto Approve workflow | Agent | Workflow permission |
