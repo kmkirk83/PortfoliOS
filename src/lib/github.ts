@@ -34,7 +34,21 @@ export class GitHubAdapter {
     }
     return out;
   }
-  async listPortfolioRepositories(): Promise<RepoSummary[]> {\n    const out: RepoSummary[] = [];\n    for (let page = 1; ; page++) {\n      const data = (await this.get(`/user/repos?affiliation=owner,collaborator,organization_member&per_page=100&page=${page}&sort=updated`)) as Array<Record<string, unknown>>;\n      for (const r of data) out.push({ name: String(r.name), fullName: String(r.full_name), url: String(r.html_url), language: (r.language as string) ?? null, isPrivate: Boolean(r.private), updatedAt: String(r.updated_at), description: (r.description as string) ?? null, isFork: Boolean(r.fork), archived: Boolean(r.archived) });\n      if (data.length < 100) break;\n    }\n    return out;\n  }\n  async openPullRequests(repo: string): Promise<number> {
+  async listPortfolioRepositories(): Promise<RepoSummary[]> {
+    const out: RepoSummary[] = [];
+    for (let page = 1; ; page++) {
+      const data = (await this.get(`/user/repos?affiliation=owner,collaborator,organization_member&per_page=100&page=${page}&sort=updated`)) as Array<Record<string, unknown>>;
+      for (const r of data) out.push({
+        name: String(r.name), fullName: String(r.full_name), url: String(r.html_url),
+        language: (r.language as string) ?? null, isPrivate: Boolean(r.private),
+        updatedAt: String(r.updated_at), description: (r.description as string) ?? null,
+        isFork: Boolean(r.fork), archived: Boolean(r.archived),
+      });
+      if (data.length < 100) break;
+    }
+    return out;
+  }
+  async openPullRequests(repo: string): Promise<number> {
     const data = (await this.get(
       `/repos/${this.owner}/${repo}/pulls?state=open&per_page=100`,
     )) as unknown[];
