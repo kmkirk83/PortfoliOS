@@ -7,7 +7,7 @@ export type SaleCandidate = {
 };
 
 const EXCLUDED = new Set(["PortfoliOS", "kmkirk83", "fork", "CartVerity"]);
-export type SaleRepoInput = { name: string; url: string; language: string | null; private: boolean; description: string | null; updatedAt: string; status?: string; isFork?: boolean; archived?: boolean };
+export type SaleRepoInput = { name: string; fullName?: string; url: string; language: string | null; private: boolean; description: string | null; updatedAt: string; status?: string; isFork?: boolean; archived?: boolean; source?: string };
 export function assessSaleCandidate(repo: SaleRepoInput): SaleCandidate | null {
   if (EXCLUDED.has(repo.name) || repo.isFork || repo.archived || repo.status?.includes("DUPLICATE") || repo.status?.includes("ARCHIVED")) return null;
   const blockers = [
@@ -23,10 +23,10 @@ export function assessSaleCandidate(repo: SaleRepoInput): SaleCandidate | null {
   if (repo.language) score += 5;
   if (!repo.private) score += 5;
   return {
-    name: repo.name, repoFullName: `kmkirk83/${repo.name}`, repoUrl: repo.url,
+    name: repo.name, repoFullName: repo.fullName ?? `kmkirk83/${repo.name}`, repoUrl: repo.url,
     description: repo.description ?? null, language: repo.language ?? null,
     isPrivate: repo.private, readinessScore: score, blockers,
-    evidence: { source: "GitHub portfolio registry snapshot", registryUpdatedAt: repo.updatedAt,
+    evidence: { source: repo.source ?? "GitHub portfolio registry snapshot", registryUpdatedAt: repo.updatedAt,
       revenueStatus: "unverified", trafficStatus: "unverified", deploymentStatus: "unverified",
       qaStatus: "unverified", ownershipStatus: "requires seller attestation" }
   };
