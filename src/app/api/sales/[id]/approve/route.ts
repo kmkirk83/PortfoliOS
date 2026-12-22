@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPrisma } from "@/lib/db";
+import { salesSessionCookieName, verifySalesSession } from "@/lib/sales-auth";
 export const runtime = "nodejs";
-export async function POST(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
+export async function POST(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  if (!verifySalesSession(request.cookies.get(salesSessionCookieName())?.value)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const { id } = await context.params;
   const prisma = await getPrisma() as any;
   if (!prisma) return NextResponse.json({ error: "Database is not configured." }, { status: 503 });
