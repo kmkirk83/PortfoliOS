@@ -9,6 +9,9 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ id:
   if (!prisma) return NextResponse.json({ error: "Database is not configured." }, { status: 503 });
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 }); }
+  const current = await prisma.saleListing.findUnique({ where: { id }, select: { id: true, saleAssetId: true, approvalStatus: true } });
+  if (!current) return NextResponse.json({ error: "Listing draft not found." }, { status: 404 });
+  if (current.approvalStatus === "APPROVED_TO_PUBLISH") return NextResponse.json({ error: "Approved drafts are locked. Withdraw approval before editing." }, { status: 409 });
   const title = typeof body.title === "string" ? body.title.trim() : "";
   const summary = typeof body.summary === "string" ? body.summary.trim() : "";
   const description = typeof body.description === "string" ? body.description.trim() : "";
