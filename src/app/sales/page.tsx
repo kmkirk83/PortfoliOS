@@ -69,7 +69,7 @@ export default function SalesPage() {
         {assets.map(asset => <article key={asset.id} style={panelStyle}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div><h3 style={{ margin: "0 0 6px" }}>{asset.name}</h3><a href={asset.repoUrl} target="_blank" rel="noreferrer" style={{ color: "#79c0ff" }}>{asset.repoFullName} ↗</a></div>
-            <div style={{ textAlign: "right" }}><strong>{asset.readinessScore}/20</strong><div style={{ color: "#8b949e", fontSize: 12 }}>{asset.status.replaceAll("_", " ")}</div></div>
+            <div style={{ textAlign: "right" }}><strong>Metadata {asset.readinessScore}/20</strong><div style={{ color: "#8b949e", fontSize: 12 }}>{asset.status.replaceAll("_", " ")}</div></div>
           </div>
           <p style={{ color: "#aab4c0" }}>{asset.listings[0]?.summary ?? "No listing draft generated."}</p>
           <ul style={{ color: "#8b949e", fontSize: 13 }}>{(asset.blockers ?? []).slice(0, 4).map(item => <li key={item}>{item}</li>)}</ul>
