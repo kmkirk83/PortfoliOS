@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-type Listing = { id: string; title: string; summary: string; status: string; approvalStatus: string; askingPrice: number | null; marketplace: string };
+import ListingEditor from "./listing-editor";
+type Listing = { id: string; title: string; summary: string; description: string; category: string; status: string; approvalStatus: string; askingPrice: number | null; monthlyRevenue: number | null; monthlyProfit: number | null; monthlyTraffic: number | null; financialEvidence: string[] | null; marketplace: string };
 type Asset = { id: string; name: string; repoFullName: string; repoUrl: string; readinessScore: number; blockers: string[]; status: string; listings: Listing[] };
 export default function SalesPage() {
   const [assets, setAssets] = useState<Asset[]>([]);
@@ -76,6 +77,7 @@ export default function SalesPage() {
             <div><strong>{listing.title}</strong><div style={{ color: "#8b949e", fontSize: 12 }}>{listing.marketplace.toUpperCase()} · {listing.approvalStatus.replaceAll("_", " ")} · Asking price: {listing.askingPrice == null ? "Not set" : `$${listing.askingPrice.toLocaleString()}`}</div></div>
             {listing.approvalStatus !== "APPROVED_TO_PUBLISH" && <button disabled={busy} onClick={() => approve(listing.id)} style={buttonStyle}>Approve manual handoff</button>}
             {listing.approvalStatus === "APPROVED_TO_PUBLISH" && <a href="https://flippa.com/sell/saas" target="_blank" rel="noreferrer" style={{ color: "#79c0ff", alignSelf: "center" }}>Continue on Flippa ↗</a>}
+          <div style={{ width: "100%" }}><ListingEditor listing={listing} onSaved={async text => { setMessage(text); await refresh(); }} /></div>
           </div>)}
         </article>)}
       </div>}
