@@ -1,0 +1,236 @@
+// PortfolioOS control-plane schema. CredentialReferences store pointers only, never secrets.
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum ProjectStatus { ACTIVE PARKED BLOCKED ARCHIVED UNTRIAGED }
+enum TaskStatus { QUEUED ASSIGNED RUNNING SUCCEEDED FAILED BLOCKED CANCELLED }
+enum RunStatus { QUEUED RUNNING SUCCEEDED FAILED TIMED_OUT DEAD_LETTER }
+
+model Organization {
+  id String @id @default(cuid())
+  login String @unique
+  kind String @default("user")
+  repositories Repository[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Project {
+  id String @id @default(cuid())
+  name String
+  objective String?
+  status ProjectStatus @default(UNTRIAGED)
+  priority Int @default(100)
+  stack String?
+  monetization String?
+  nextTask String?
+  lastValidatedAt DateTime?
+  repositories Repository[]
+  specs Spec[]
+  decisions Decision[]
+  tasks Task[]
+  blockers Blocker[]
+  metrics PortfolioMetric[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, priority])
+}
+model Repository {
+  id String @id @default(cuid())
+  fullName String @unique
+  url String
+  language String?
+  isPrivate Boolean @default(false)
+  defaultBranch String @default("main")
+  pushedAt DateTime?
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id])
+  organizationId String?
+  organization Organization? @relation(fields: [organizationId], references: [id])
+  commits Commit[]
+  pullRequests PullRequest[]
+  deployments Deployment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Spec {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id])
+  title String
+  body String
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  @@index([projectId])
+}
+model Decision {
+  id String @id @default(cuid())
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id])
+  title String
+  body String
+  createdAt DateTime @default(now())
+}
+model Task {
+  id String @id @default(cuid())
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id])
+  title String
+  description String?
+  status TaskStatus @default(QUEUED)
+  priority Int @default(100)
+  idempotencyKey String? @unique
+  assignments AgentAssignment[]
+  runs ExecutionRun[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, priority])
+}
+model AgentConfig {
+  id String @id @default(cuid())
+  name String @unique
+  role String
+  provider String
+  model String?
+  config Json?
+  assignments AgentAssignment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model AgentAssignment {
+  id String @id @default(cuid())
+  taskId String
+  task Task @relation(fields: [taskId], references: [id])
+  agentConfigId String
+  agentConfig AgentConfig @relation(fields: [agentConfigId], references: [id])
+  assignedAt DateTime @default(now())
+  releasedAt DateTime?
+  @@index([taskId])
+}
+model ExecutionRun {
+  id String @id @default(cuid())
+  taskId String?
+  task Task? @relation(fields: [taskId], references: [id])
+  status RunStatus @default(QUEUED)
+  attempt Int @default(1)
+  startedAt DateTime?
+  finishedAt DateTime?
+  error String?
+  logs ExecutionLog[]
+  checkpoints JobCheckpoint[]
+  testResults TestResult[]
+  createdAt DateTime @default(now())
+  @@index([status])
+}
+model JobSchedule {
+  id String @id @default(cuid())
+  name String @unique
+  cron String
+  queue String
+  payload Json?
+  enabled Boolean @default(true)
+  lastRunAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model JobCheckpoint {
+  id String @id @default(cuid())
+  runId String
+  run ExecutionRun @relation(fields: [runId], references: [id])
+  step String
+  state Json?
+  createdAt DateTime @default(now())
+  @@index([runId])
+}
+model ExecutionLog {
+  id String @id @default(cuid())
+  runId String?
+  run ExecutionRun? @relation(fields: [runId], references: [id])
+  level String @default("info")
+  message String
+  createdAt DateTime @default(now())
+  @@index([runId, createdAt])
+}
+model Commit {
+  id String @id @default(cuid())
+  repositoryId String
+  repository Repository @relation(fields: [repositoryId], references: [id])
+  sha String
+  message String
+  author String?
+  committedAt DateTime?
+  @@unique([repositoryId, sha])
+}
+model PullRequest {
+  id String @id @default(cuid())
+  repositoryId String
+  repository Repository @relation(fields: [repositoryId], references: [id])
+  number Int
+  title String
+  state String
+  url String
+  @@unique([repositoryId, number])
+}
+model Deployment {
+  id String @id @default(cuid())
+  repositoryId String?
+  repository Repository? @relation(fields: [repositoryId], references: [id])
+  provider String
+  environment String @default("production")
+  status String
+  url String?
+  commitSha String?
+  createdAt DateTime @default(now())
+}
+model TestResult {
+  id String @id @default(cuid())
+  runId String?
+  run ExecutionRun? @relation(fields: [runId], references: [id])
+  suite String
+  passed Int @default(0)
+  failed Int @default(0)
+  createdAt DateTime @default(now())
+}
+model Blocker {
+  id String @id @default(cuid())
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id])
+  title String
+  needs String
+  resolvedAt DateTime?
+  createdAt DateTime @default(now())
+}
+model Integration {
+  id String @id @default(cuid())
+  provider String
+  status String @default("not_connected")
+  config Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([provider])
+}
+model CredentialReference {
+  id String @id @default(cuid())
+  provider String
+  label String
+  secretStoreRef String
+  createdAt DateTime @default(now())
+  @@unique([provider, label])
+}
+model PortfolioMetric {
+  id String @id @default(cuid())
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id])
+  key String
+  value Float
+  capturedAt DateTime @default(now())
+  @@index([key, capturedAt])
+}
+model AuditEvent {
+  id String @id @default(cuid())
+  actor String
+  action String
+  target String?
+  detail Json?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}

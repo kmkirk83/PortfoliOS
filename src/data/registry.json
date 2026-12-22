@@ -1,0 +1,461 @@
+[
+ {
+  "name": "grok-user-skills",
+  "url": "https://github.com/kmkirk83/grok-user-skills",
+  "language": null,
+  "private": false,
+  "description": "Suite of Grok user skills for maximizing autonomy, thoroughness, and effectiveness in AI-assisted work",
+  "updatedAt": "2026-12-18T07:25:16Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "fork",
+  "url": "https://github.com/kmkirk83/fork",
+  "language": "JavaScript",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-12-06T23:29:02Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "PortfoliOS",
+  "url": "https://github.com/kmkirk83/PortfoliOS",
+  "language": null,
+  "private": false,
+  "description": "PortfoliOS system",
+  "updatedAt": "2026-12-01T10:17:56Z",
+  "status": "ACTIVE \u2014 P0"
+ },
+ {
+  "name": "claude-design-skills",
+  "url": "https://github.com/kmkirk83/claude-design-skills",
+  "language": "TypeScript",
+  "private": true,
+  "description": "Install script and index for a curated set of Claude design/motion/writing skills",
+  "updatedAt": "2026-11-30T23:11:33Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "vibe-coding-maximizer",
+  "url": "https://github.com/kmkirk83/vibe-coding-maximizer",
+  "language": null,
+  "private": false,
+  "description": "Spec-first production playbook + prompt library + templates for reliable AI coding with Cursor / Claude Code. Zero-capital digital product package.",
+  "updatedAt": "2026-11-17T19:02:10Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "DIFR-TOOLKIT",
+  "url": "https://github.com/kmkirk83/DIFR-TOOLKIT",
+  "language": "Python",
+  "private": false,
+  "description": "DFIR",
+  "updatedAt": "2026-11-14T02:57:06Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "kyzen",
+  "url": "https://github.com/kmkirk83/kyzen",
+  "language": "TypeScript",
+  "private": false,
+  "description": "AI Visibility Intelligence platform \u2014 hosted multi-tenant SaaS for measuring and improving brand visibility across AI and search surfaces",
+  "updatedAt": "2026-11-12T07:17:01Z",
+  "status": "ACTIVE \u2014 P0"
+ },
+ {
+  "name": "GROK-2026-SKILLS-NOVEMBER-EDITION",
+  "url": "https://github.com/kmkirk83/GROK-2026-SKILLS-NOVEMBER-EDITION",
+  "language": null,
+  "private": false,
+  "description": "Complete collection of Grok skills (bundled and custom) as of November 2026. Includes all SKILL.md definitions and supporting scripts.",
+  "updatedAt": "2026-11-11T00:18:27Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "autonomous-job-recon-agent",
+  "url": "https://github.com/kmkirk83/autonomous-job-recon-agent",
+  "language": null,
+  "private": false,
+  "description": null,
+  "updatedAt": "2026-11-08T05:43:44Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "agent-mission-control",
+  "url": "https://github.com/kmkirk83/agent-mission-control",
+  "language": "HTML",
+  "private": false,
+  "description": "Unified dashboard that cycles through 5 agent visualization styles (LangGraphics, AgentMesh, AgentForge, Crew AI Studio, Agent Swarm). Live mock of Nail Studio / Kyzen / Moneys agents.",
+  "updatedAt": "2026-10-31T23:10:12Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "-personal-seo-growth",
+  "url": "https://github.com/kmkirk83/-personal-seo-growth",
+  "language": "Python",
+  "private": false,
+  "description": "Zero-cost AI SEO/GEO content engine for personal projects (mynailstudio & caebikesdirect)",
+  "updatedAt": "2026-10-30T07:29:22Z",
+  "status": "SUPPORTING"
+ },
+ {
+  "name": "builder",
+  "url": "https://github.com/kmkirk83/builder",
+  "language": null,
+  "private": false,
+  "description": "autonomous agent business builder skill",
+  "updatedAt": "2026-10-25T10:11:42Z",
+  "status": "ACTIVE \u2014 P2"
+ },
+ {
+  "name": "secret-sauce",
+  "url": "https://github.com/kmkirk83/secret-sauce",
+  "language": null,
+  "private": false,
+  "description": "Grok skill: proven monetization playbook used by high-earning indie developers and solo SaaS founders (2025-2026 patterns).",
+  "updatedAt": "2026-10-25T02:30:01Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "autoincome-app",
+  "url": "https://github.com/kmkirk83/autoincome-app",
+  "language": "TypeScript",
+  "private": true,
+  "description": "Freebuff project: AutoIncome App",
+  "updatedAt": "2026-10-06T05:16:41Z",
+  "status": "PARKED \u2014 DO NOT LAUNCH"
+ },
+ {
+  "name": "blg-clone",
+  "url": "https://github.com/kmkirk83/blg-clone",
+  "language": "TypeScript",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-10-05T21:32:17Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "portfolio-control-tower",
+  "url": "https://github.com/kmkirk83/portfolio-control-tower",
+  "language": "Shell",
+  "private": true,
+  "description": "Private portfolio inventory, backup manifest, and launch-readiness control tower",
+  "updatedAt": "2026-10-05T08:41:27Z",
+  "status": "PARKED"
+ },
+ {
+  "name": "codexskills",
+  "url": "https://github.com/kmkirk83/codexskills",
+  "language": null,
+  "private": true,
+  "description": "Codex skills private mirror sync",
+  "updatedAt": "2026-10-05T08:41:26Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "kmkirk83",
+  "url": "https://github.com/kmkirk83/kmkirk83",
+  "language": null,
+  "private": false,
+  "description": "GitHub profile README for K M",
+  "updatedAt": "2026-10-02T03:13:58Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "nail-studio",
+  "url": "https://github.com/kmkirk83/nail-studio",
+  "language": "TypeScript",
+  "private": true,
+  "description": "Luxury nail art subscription box e-commerce platform - fully automated billing, design studio, fulfillment, and retention",
+  "updatedAt": "2026-10-01T01:11:37Z",
+  "status": "ACTIVE \u2014 P1"
+ },
+ {
+  "name": "piggy-nails-gallery",
+  "url": "https://github.com/kmkirk83/piggy-nails-gallery",
+  "language": "TypeScript",
+  "private": false,
+  "description": "Full-stack luxury nail art e-commerce platform with gallery, subscriptions, studio booking, and mobile app support",
+  "updatedAt": "2026-09-30T20:12:42Z",
+  "status": "SUPPORTING"
+ },
+ {
+  "name": "Ralph-loop-runner",
+  "url": "https://github.com/kmkirk83/Ralph-loop-runner",
+  "language": "JavaScript",
+  "private": false,
+  "description": "Lightweight Node.js runner for self-improving coding agents via the Anthropic Claude API",
+  "updatedAt": "2026-09-30T20:12:19Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Realtime-agent-orchestra",
+  "url": "https://github.com/kmkirk83/Realtime-agent-orchestra",
+  "language": null,
+  "private": false,
+  "description": "Realtime Agent Orchestra (RAO) \u2014 Codex/Claude-compatible skill for designing and running realtime multi-agent systems",
+  "updatedAt": "2026-09-30T20:12:15Z",
+  "status": "ACTIVE \u2014 P3"
+ },
+ {
+  "name": "app",
+  "url": "https://github.com/kmkirk83/app",
+  "language": "JavaScript",
+  "private": false,
+  "description": "Full-stack modular application with Python backend and React frontend",
+  "updatedAt": "2026-09-30T20:12:13Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "cartverity-demo",
+  "url": "https://github.com/kmkirk83/cartverity-demo",
+  "language": null,
+  "private": false,
+  "description": "Storefront monitoring automation with Playwright & GitHub Actions \u2014 cart, checkout, and payment flow verification with Slack alerts",
+  "updatedAt": "2026-09-30T20:12:11Z",
+  "status": "SUPPORTING"
+ },
+ {
+  "name": "ai-autonation-agency",
+  "url": "https://github.com/kmkirk83/ai-autonation-agency",
+  "language": "TypeScript",
+  "private": false,
+  "description": "Full-stack AI automation agency platform for selling AI voice agents and automation services to HVAC and home service businesses",
+  "updatedAt": "2026-09-30T20:12:09Z",
+  "status": "ACTIVE \u2014 P3"
+ },
+ {
+  "name": "Omnibuild",
+  "url": "https://github.com/kmkirk83/Omnibuild",
+  "language": "TypeScript",
+  "private": false,
+  "description": "OmniMesh \u2014 authenticated operational console for receiving, verifying, recording, and safely replaying Shopify and Stripe webhook deliveries",
+  "updatedAt": "2026-09-30T20:12:04Z",
+  "status": "PARKED \u2014 unverified"
+ },
+ {
+  "name": "qsb61",
+  "url": "https://github.com/kmkirk83/qsb61",
+  "language": "HTML",
+  "private": false,
+  "description": "Quantum Spark Bot \u2014 freemium AI trading platform with zero-friction access, multi-exchange support, and Android APK packaging",
+  "updatedAt": "2026-09-30T20:12:02Z",
+  "status": "PARKED"
+ },
+ {
+  "name": "quantumspark-pro",
+  "url": "https://github.com/kmkirk83/quantumspark-pro",
+  "language": "TypeScript",
+  "private": false,
+  "description": "QuantumSpark Pro \u2014 AI trading platform monorepo (Next.js Mission Control + Express backend + trading dashboard)",
+  "updatedAt": "2026-09-30T20:12:00Z",
+  "status": "PARKED"
+ },
+ {
+  "name": "quantum-spark-mission-control",
+  "url": "https://github.com/kmkirk83/quantum-spark-mission-control",
+  "language": null,
+  "private": false,
+  "description": "Mission Control interface for the QuantumSpark ecosystem \u2014 launch readiness and operational visibility",
+  "updatedAt": "2026-09-30T20:11:42Z",
+  "status": "PARKED"
+ },
+ {
+  "name": "AI-developer-genspark-project",
+  "url": "https://github.com/kmkirk83/AI-developer-genspark-project",
+  "language": null,
+  "private": false,
+  "description": "Experimental workspace for AI-assisted software development workflows and productivity patterns",
+  "updatedAt": "2026-09-30T20:11:40Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Automated-business-specs",
+  "url": "https://github.com/kmkirk83/Automated-business-specs",
+  "language": null,
+  "private": false,
+  "description": "Automated generation and management of structured business specifications and requirements",
+  "updatedAt": "2026-09-30T20:11:38Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "VibeX",
+  "url": "https://github.com/kmkirk83/VibeX",
+  "language": null,
+  "private": false,
+  "description": "AI text interpretation and chat generation engine for style-controlled conversational automation",
+  "updatedAt": "2026-09-30T20:11:37Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Telepilot",
+  "url": "https://github.com/kmkirk83/Telepilot",
+  "language": null,
+  "private": false,
+  "description": "Telegram connector for copilot",
+  "updatedAt": "2026-09-30T20:10:28Z",
+  "status": "ACTIVE \u2014 P3"
+ },
+ {
+  "name": "abE-autonomous-business-platform",
+  "url": "https://github.com/kmkirk83/abE-autonomous-business-platform",
+  "language": null,
+  "private": true,
+  "description": "Production-grade autonomous business orchestration system. Research \u2192 Negotiation \u2192 Drafting \u2192 Decision workflows with multi-agent coordination, async execution, and enterprise integrations.",
+  "updatedAt": "2026-09-15T10:17:54Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "cartverity2",
+  "url": "https://github.com/kmkirk83/cartverity2",
+  "language": "TypeScript",
+  "private": true,
+  "description": "A full-stack mobile application for a privacy-forward visual intelligence agent that understands what a user sees, remembers what matters, and helps convert real-world context into organized, user-approved actions. \u00b7 Built with Manus",
+  "updatedAt": "2026-08-22T13:42:39Z",
+  "status": "ACTIVE \u2014 P2"
+ },
+ {
+  "name": "CartVerity",
+  "url": "https://github.com/kmkirk83/CartVerity",
+  "language": "TypeScript",
+  "private": true,
+  "description": "CartVerity \u2014 read-only public storefront integrity monitoring",
+  "updatedAt": "2026-08-21T02:16:08Z",
+  "status": "DUPLICATE"
+ },
+ {
+  "name": "repo-rooter",
+  "url": "https://github.com/kmkirk83/repo-rooter",
+  "language": null,
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-08-12T14:41:45Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Naildnails",
+  "url": "https://github.com/kmkirk83/Naildnails",
+  "language": null,
+  "private": true,
+  "description": "Subscription nails ",
+  "updatedAt": "2026-07-08T23:13:53Z",
+  "status": "PARKED \u2014 archive candidate"
+ },
+ {
+  "name": "arb_os-fullstack",
+  "url": "https://github.com/kmkirk83/arb_os-fullstack",
+  "language": "TypeScript",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-05-30T18:56:08Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "ai_agency_landing",
+  "url": "https://github.com/kmkirk83/ai_agency_landing",
+  "language": "TypeScript",
+  "private": true,
+  "description": "A high-converting landing page and booking system for selling high-ticket AI voice agents and automation services to HVAC and home service businesses. \u00b7 Built with Manus",
+  "updatedAt": "2026-05-18T05:07:19Z",
+  "status": "ACTIVE \u2014 P3"
+ },
+ {
+  "name": "finai-trading-kmkirk1983",
+  "url": "https://github.com/kmkirk83/finai-trading-kmkirk1983",
+  "language": "TypeScript",
+  "private": true,
+  "description": "A production-ready AI-powered financial analysis platform that generates daily actionable trading recommendations for stocks, cryptocurrencies, and ETFs. Features technical indicator analysis (RSI, MACD, Bollinger Bands, EMA), ML ensemble signals (LSTM + Transformer + LightGBM), BUY/SELL signal generation with confidence score... \u00b7 Built with Manus",
+  "updatedAt": "2026-05-18T05:06:35Z",
+  "status": "PARKED"
+ },
+ {
+  "name": "Absm-platform",
+  "url": "https://github.com/kmkirk83/Absm-platform",
+  "language": "Python",
+  "private": true,
+  "description": "Absm repo",
+  "updatedAt": "2026-05-12T19:40:37Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "absm-backup",
+  "url": "https://github.com/kmkirk83/absm-backup",
+  "language": "TypeScript",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-05-12T19:39:26Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "1983-financial-trading-april-2026",
+  "url": "https://github.com/kmkirk83/1983-financial-trading-april-2026",
+  "language": null,
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-05-11T05:19:31Z",
+  "status": "PARKED"
+ },
+ {
+  "name": "Absm",
+  "url": "https://github.com/kmkirk83/Absm",
+  "language": "TypeScript",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-05-11T05:18:36Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Absm-complete",
+  "url": "https://github.com/kmkirk83/Absm-complete",
+  "language": "TypeScript",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-05-11T05:18:08Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "abE-autonomous-business-evolution",
+  "url": "https://github.com/kmkirk83/abE-autonomous-business-evolution",
+  "language": null,
+  "private": true,
+  "description": "abE does it all, no more researching , no more negotiating. No more drafting. No more hassle. All your evolutions are here with abE",
+  "updatedAt": "2026-05-11T05:17:24Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Openclaw-marketplace",
+  "url": "https://github.com/kmkirk83/Openclaw-marketplace",
+  "language": null,
+  "private": true,
+  "description": "Scripts and such",
+  "updatedAt": "2026-05-11T05:17:08Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "Absm-evolved",
+  "url": "https://github.com/kmkirk83/Absm-evolved",
+  "language": null,
+  "private": true,
+  "description": "Absm plus agentic lux",
+  "updatedAt": "2026-05-11T05:16:52Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "chainpulse-web-dashboard",
+  "url": "https://github.com/kmkirk83/chainpulse-web-dashboard",
+  "language": null,
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-04-19T07:24:00Z",
+  "status": "UNTRIAGED"
+ },
+ {
+  "name": "fin-ai-pipeline",
+  "url": "https://github.com/kmkirk83/fin-ai-pipeline",
+  "language": "Python",
+  "private": true,
+  "description": null,
+  "updatedAt": "2026-04-19T05:36:35Z",
+  "status": "PARKED"
+ }
+]
