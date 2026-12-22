@@ -234,3 +234,71 @@ model AuditEvent {
   createdAt DateTime @default(now())
   @@index([createdAt])
 }
+
+
+enum SaleAssetStatus {
+  DISCOVERED
+  NEEDS_WORK
+  READY_FOR_REVIEW
+  APPROVED_TO_PUBLISH
+  PUBLISHED
+  IN_NEGOTIATION
+  SOLD
+  WITHDRAWN
+}
+
+model SaleAsset {
+  id String @id @default(cuid())
+  repoFullName String @unique
+  repoUrl String
+  name String
+  description String?
+  language String?
+  isPrivate Boolean @default(false)
+  status SaleAssetStatus @default(DISCOVERED)
+  readinessScore Int @default(0)
+  blockers Json
+  evidence Json
+  lastScannedAt DateTime @default(now())
+  listings SaleListing[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, readinessScore])
+}
+
+model SaleListing {
+  id String @id @default(cuid())
+  saleAssetId String
+  asset SaleAsset @relation(fields: [saleAssetId], references: [id], onDelete: Cascade)
+  marketplace String @default("flippa")
+  status String @default("DRAFT")
+  approvalStatus String @default("PENDING")
+  category String @default("Needs seller classification")
+  title String
+  summary String
+  description String
+  askingPrice Int?
+  currency String @default("USD")
+  monthlyRevenue Float?
+  monthlyProfit Float?
+  monthlyTraffic Int?
+  financialEvidence Json?
+  includedAssets Json
+  marketplaceUrl String?
+  approvedAt DateTime?
+  publishedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([marketplace, status])
+  @@index([approvalStatus])
+}
+
+model SaleActivity {
+  id String @id @default(cuid())
+  saleAssetId String
+  action String
+  detail Json?
+  actor String @default("system")
+  createdAt DateTime @default(now())
+  @@index([saleAssetId, createdAt])
+}
