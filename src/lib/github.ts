@@ -1,7 +1,7 @@
 /** GitHub REST adapter. Token from env only; never persisted. */
 export interface RepoSummary {
   name: string; fullName: string; url: string;
-  language: string | null; isPrivate: boolean; updatedAt: string;
+  language: string | null; isPrivate: boolean; updatedAt: string; description: string | null; isFork: boolean; archived: boolean;
 }
 export class GitHubAdapter {
   constructor(
@@ -28,9 +28,23 @@ export class GitHubAdapter {
       for (const r of data.items) out.push({
         name: String(r.name), fullName: String(r.full_name),
         url: String(r.html_url), language: (r.language as string) ?? null,
-        isPrivate: Boolean(r.private), updatedAt: String(r.updated_at),
+        isPrivate: Boolean(r.private), updatedAt: String(r.updated_at), description: (r.description as string) ?? null, isFork: Boolean(r.fork), archived: Boolean(r.archived),
       });
       if (data.items.length < 100) break;
+    }
+    return out;
+  }
+  async listPortfolioRepositories(): Promise<RepoSummary[]> {
+    const out: RepoSummary[] = [];
+    for (let page = 1; ; page++) {
+      const data = (await this.get(`/user/repos?affiliation=owner,collaborator,organization_member&per_page=100&page=${page}&sort=updated`)) as Array<Record<string, unknown>>;
+      for (const r of data) out.push({
+        name: String(r.name), fullName: String(r.full_name), url: String(r.html_url),
+        language: (r.language as string) ?? null, isPrivate: Boolean(r.private),
+        updatedAt: String(r.updated_at), description: (r.description as string) ?? null,
+        isFork: Boolean(r.fork), archived: Boolean(r.archived),
+      });
+      if (data.length < 100) break;
     }
     return out;
   }

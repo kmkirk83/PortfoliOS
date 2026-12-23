@@ -15,6 +15,7 @@ Per operator instruction the system lives in this repo, not a new `portfolio-os`
 - [BLOCKERS.md](BLOCKERS.md) · [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md)
 - [SHARED_SERVICES.md](SHARED_SERVICES.md) · [SECURITY_AND_DEPLOYMENT_STATUS.md](SECURITY_AND_DEPLOYMENT_STATUS.md)
 - [docs/COMPLETION_MATRIX.md](docs/COMPLETION_MATRIX.md) — implemented/tested/deployed/verified
+- [docs/SALES_ENGINE.md](docs/SALES_ENGINE.md) — portfolio-wide asset sale pipeline and Flippa handoff
 
 ## Run locally
 ```bash
@@ -23,6 +24,9 @@ cp .env.example .env.local   # fill values; never commit secrets
 npm run dev                  # dashboard on :3000 (works DB-free, snapshot mode)
 npm run typecheck && npm test && npm run build
 ```
+
+## Sales Engine
+Open `/sales` to review portfolio sale candidates and generate internal Flippa listing drafts. Configure `SALES_ENGINE_ADMIN_PASSWORD` and `SALES_ENGINE_SESSION_SECRET` for owner-only access. The current release creates drafts and approval records; it does not publish listings or incur marketplace fees. See [docs/SALES_ENGINE.md](docs/SALES_ENGINE.md).
 
 ## Enable database + worker
 1. Provision PostgreSQL (e.g. Neon); set `DATABASE_URL`.

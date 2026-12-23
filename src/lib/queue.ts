@@ -6,6 +6,7 @@ export const QUEUES = {
   repoSync: "portfolio.repo-sync",
   deploymentMonitor: "portfolio.deployment-monitor",
   dailyReport: "portfolio.daily-report",
+  salesScan: "portfolio.sales-scan",
 } as const;
 let boss: PgBoss | null = null;
 /** Env-gated: returns null without DATABASE_URL so dashboard runs DB-free. */

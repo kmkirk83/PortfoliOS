@@ -4,6 +4,7 @@
  */
 import { getBoss, QUEUES, JOB_DEFAULTS } from "../lib/queue";
 import { discoverRepositories } from "../lib/controller";
+import { scanSalesPortfolio } from "../lib/sales-worker";
 
 async function main() {
   const boss = await getBoss();
@@ -17,6 +18,11 @@ async function main() {
     console.log(`[discovery] ${repos.length} repositories`);
     return { count: repos.length };
   });
+  await boss.work(QUEUES.salesScan, { batchSize: 1 }, async () => {
+    const result = await scanSalesPortfolio();
+    console.log("[sales-scan]", result);
+    return result;
+  });
   await boss.work(QUEUES.execution, { batchSize: concurrency }, async (jobs) => {
     for (const job of jobs) console.log("[execution] job", job.id, job.data);
   });
@@ -26,6 +32,7 @@ async function main() {
   await boss.schedule(QUEUES.repoSync, "0 */6 * * *", {}, { tz: "America/Los_Angeles" });
   await boss.schedule(QUEUES.deploymentMonitor, "*/30 * * * *", {}, { tz: "America/Los_Angeles" });
   await boss.schedule(QUEUES.dailyReport, "30 20 * * *", {}, { tz: "America/Los_Angeles" });
+  await boss.schedule(QUEUES.salesScan, "0 10 * * *", {}, { tz: "America/Los_Angeles" });
   console.log("[worker] queues + schedules registered", { ...JOB_DEFAULTS, concurrency });
 }
 main().catch((e) => { console.error(e); process.exit(1); });
