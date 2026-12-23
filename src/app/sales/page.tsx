@@ -1,8 +1,8 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import ListingEditor from "./listing-editor";
-type Listing = { id: string; title: string; summary: string; description: string; category: string; status: string; approvalStatus: string; askingPrice: number | null; monthlyRevenue: number | null; monthlyProfit: number | null; monthlyTraffic: number | null; financialEvidence: string[] | null; marketplace: string };
-type Asset = { id: string; name: string; repoFullName: string; repoUrl: string; readinessScore: number; blockers: string[]; status: string; listings: Listing[] };
+type Listing = { id: string; title: string; summary: string; description: string; category: string; status: string; approvalStatus: string; askingPrice: number | null; monthlyRevenue: number | null; monthlyProfit: number | null; monthlyTraffic: number | null; financialEvidence: string[] | null; marketplace: string; revision: number };
+type Asset = { id: string; name: string; repoFullName: string; repoUrl: string; readinessScore: number; blockers: string[]; status: string; inventoryStatus?: string; listings: Listing[] };
 export default function SalesPage() {
   const [assets, setAssets] = useState<Asset[]>([]);
   const [enabled, setEnabled] = useState(false);
@@ -15,7 +15,9 @@ export default function SalesPage() {
     setAuthorized(Boolean(session.authorized));
     if (!session.authorized) { setMessage("Sign in to access the private sales pipeline."); return; }
     const res = await fetch("/api/sales", { cache: "no-store" });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { setAuthorized(false); setAssets([]); setEnabled(false); setMessage("Sign in to access the private sales pipeline."); return; }
+    if (!res.ok) { setMessage(data.error ?? `Sales pipeline request failed (${res.status}).`); return; }
     setEnabled(Boolean(data.enabled)); setAssets(data.assets ?? []);
     setMessage(data.message ?? `${data.assets?.length ?? 0} sale assets in the pipeline.`);
   }, []);
@@ -36,10 +38,15 @@ export default function SalesPage() {
     try { const res = await fetch("/api/sales/scan", { method: "POST" }); const data = await res.json(); if (!res.ok) throw new Error(data.error ?? "Scan failed"); setMessage(`Scan complete: ${data.scanned} projects evaluated. No listings were published.`); await refresh(); }
     catch (e) { setMessage(e instanceof Error ? e.message : "Scan failed"); } finally { setBusy(false); }
   }
-  async function approve(id: string) {
+  async function approve(listing: Listing) {
     setBusy(true);
-    try { const res = await fetch(`/api/sales/${id}/approve`, { method: "POST" }); const data = await res.json(); if (!res.ok) throw new Error(data.error ?? "Approval failed"); setMessage(data.message); await refresh(); }
+    try { const res = await fetch(`/api/sales/${listing.id}/approve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ expectedRevision: listing.revision }) }); const data = await res.json(); if (!res.ok) throw new Error(data.error ?? "Approval failed"); setMessage(data.message); await refresh(); }
     catch (e) { setMessage(e instanceof Error ? e.message : "Approval failed"); } finally { setBusy(false); }
+  }
+  async function withdraw(id: string) {
+    setBusy(true);
+    try { const res = await fetch(`/api/sales/${id}/withdraw`, { method: "POST" }); const data = await res.json(); if (!res.ok) throw new Error(data.error ?? "Withdraw failed"); setMessage(data.message); await refresh(); }
+    catch (e) { setMessage(e instanceof Error ? e.message : "Withdraw failed"); } finally { setBusy(false); }
   }
   return <div style={{ maxWidth: 1100, margin: "0 auto" }}>
     <p style={{ color: "#8b949e", textTransform: "uppercase", letterSpacing: 2, fontSize: 12 }}>PortfolioOS / Commercialization</p>
@@ -69,14 +76,14 @@ export default function SalesPage() {
         {assets.map(asset => <article key={asset.id} style={panelStyle}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div><h3 style={{ margin: "0 0 6px" }}>{asset.name}</h3><a href={asset.repoUrl} target="_blank" rel="noreferrer" style={{ color: "#79c0ff" }}>{asset.repoFullName} ↗</a></div>
-            <div style={{ textAlign: "right" }}><strong>Metadata {asset.readinessScore}/20</strong><div style={{ color: "#8b949e", fontSize: 12 }}>{asset.status.replaceAll("_", " ")}</div></div>
+            <div style={{ textAlign: "right" }}><strong>Metadata {asset.readinessScore}/20</strong><div style={{ color: "#8b949e", fontSize: 12 }}>{asset.status.replaceAll("_", " ")}{asset.inventoryStatus === "UNAVAILABLE" ? " · NOT IN CURRENT INVENTORY" : ""}</div></div>
           </div>
           <p style={{ color: "#aab4c0" }}>{asset.listings[0]?.summary ?? "No listing draft generated."}</p>
           <ul style={{ color: "#8b949e", fontSize: 13 }}>{(asset.blockers ?? []).slice(0, 4).map(item => <li key={item}>{item}</li>)}</ul>
           {asset.listings.map(listing => <div key={listing.id} style={{ borderTop: "1px solid #303b48", paddingTop: 12, marginTop: 12, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div><strong>{listing.title}</strong><div style={{ color: "#8b949e", fontSize: 12 }}>{listing.marketplace.toUpperCase()} · {listing.approvalStatus.replaceAll("_", " ")} · Asking price: {listing.askingPrice == null ? "Not set" : `$${listing.askingPrice.toLocaleString()}`}</div></div>
-            {listing.approvalStatus !== "APPROVED_TO_PUBLISH" && <button disabled={busy} onClick={() => approve(listing.id)} style={buttonStyle}>Approve manual handoff</button>}
-            {listing.approvalStatus === "APPROVED_TO_PUBLISH" && <a href="https://flippa.com/sell/saas" target="_blank" rel="noreferrer" style={{ color: "#79c0ff", alignSelf: "center" }}>Continue on Flippa ↗</a>}
+            {listing.approvalStatus !== "APPROVED_TO_PUBLISH" && <button disabled={busy || asset.inventoryStatus === "UNAVAILABLE"} onClick={() => approve(listing)} style={buttonStyle}>Approve manual handoff</button>}
+            {listing.approvalStatus === "APPROVED_TO_PUBLISH" && <span style={{ display: "flex", gap: 12, alignItems: "center" }}><a href="https://flippa.com/sell/saas" target="_blank" rel="noreferrer" style={{ color: "#79c0ff" }}>Continue on Flippa ↗</a><button disabled={busy} onClick={() => withdraw(listing.id)} style={{ ...buttonStyle, background: "#303b48" }}>Withdraw approval</button></span>}
           <div style={{ width: "100%" }}><ListingEditor listing={listing} onSaved={async text => { setMessage(text); await refresh(); }} /></div>
           </div>)}
         </article>)}

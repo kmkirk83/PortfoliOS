@@ -30,10 +30,17 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ id:
   if ([monthlyRevenue, monthlyProfit, monthlyTraffic].some(v => v !== null) && financialEvidence.length === 0) {
     return NextResponse.json({ error: "Attach at least one evidence reference before saving revenue, profit, or traffic metrics." }, { status: 400 });
   }
-  const listing = await prisma.saleListing.update({
-    where: { id },
-    data: { title, summary, description, category, askingPrice, monthlyRevenue, monthlyProfit, monthlyTraffic, financialEvidence: financialEvidence.length ? financialEvidence : null }
+  // Enforce the approved-draft lock in the write predicate, not just the read above,
+  // so an approval landing after the read cannot be overwritten by this save.
+  const listing = await prisma.$transaction(async (tx: any) => {
+    const result = await tx.saleListing.updateMany({
+      where: { id, approvalStatus: { not: "APPROVED_TO_PUBLISH" } },
+      data: { title, summary, description, category, askingPrice, monthlyRevenue, monthlyProfit, monthlyTraffic, financialEvidence: financialEvidence.length ? financialEvidence : null, revision: { increment: 1 } }
+    });
+    if (result.count === 0) return null;
+    await tx.saleActivity.create({ data: { saleAssetId: current.saleAssetId, action: "LISTING_DRAFT_UPDATED", actor: "owner", detail: { listingId: id } } });
+    return tx.saleListing.findUnique({ where: { id } });
   });
-  await prisma.saleActivity.create({ data: { saleAssetId: listing.saleAssetId, action: "LISTING_DRAFT_UPDATED", actor: "owner", detail: { listingId: id } } });
+  if (!listing) return NextResponse.json({ error: "Approved drafts are locked. Withdraw approval before editing." }, { status: 409 });
   return NextResponse.json({ listing });
 }

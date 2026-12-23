@@ -17,6 +17,10 @@ describe("sales engine", () => {
     const result = assessListingCompleteness({ ownershipVerified: true });
     expect(result.filter(x => !x.complete)).toHaveLength(5);
   });
+  it("carries the immutable GitHub repo id as asset identity", () => {
+    expect(assessSaleCandidate({ ...repo, id: 12345 })?.githubRepoId).toBe(12345);
+    expect(assessSaleCandidate(repo)?.githubRepoId).toBeNull();
+  });
   it("excludes the control plane from its own sale pipeline", () => {
     expect(assessSaleCandidate({ ...repo, name: "PortfoliOS" })).toBeNull();
   });

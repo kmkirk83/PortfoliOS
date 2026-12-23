@@ -20,7 +20,6 @@ Implemented / Tested / Deployed / Verified are separate columns. Honest state on
 | CI workflow | File in docs/ | No | No | No | App lacks workflow permission; manual add |
 | Docker | Dockerfile | No | No | No | Not built this cycle |
 | Auth/authorization | No | No | No | No | Next cycle; dashboard is read-only snapshot |
-
 | Sales Engine data model + migration | Yes | Pending CI | No | No | Durable SaleAsset, SaleListing, SaleActivity |
 | Portfolio sale discovery | Yes | Pending CI | No | No | Live GitHub affiliations with registry fallback |
 | Listing draft generator | Yes | Unit tests added | No | No | No fabricated financials, traffic, or asking prices |

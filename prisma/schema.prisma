@@ -275,7 +275,9 @@ enum SaleAssetStatus {
 
 model SaleAsset {
   id String @id @default(cuid())
-  repoFullName String @unique
+  repoFullName String
+  githubRepoId Int? @unique
+  inventoryStatus String @default("UNKNOWN")
   repoUrl String
   name String
   description String?
@@ -289,6 +291,7 @@ model SaleAsset {
   listings SaleListing[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@index([repoFullName])
   @@index([status, readinessScore])
 }
 
@@ -299,6 +302,7 @@ model SaleListing {
   marketplace String @default("flippa")
   status String @default("DRAFT")
   approvalStatus String @default("PENDING")
+  revision Int @default(1)
   category String @default("Needs seller classification")
   title String
   summary String
