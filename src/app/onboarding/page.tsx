@@ -12,8 +12,8 @@ export default function Onboarding() {
     <div className="steps-dots">{STEPS.map((s, i) => <span key={s} className={i <= step ? "on" : ""} data-tip={s} tabIndex={0} />)}</div>
     <div className="card step" key={step} style={{ marginTop: 18 }}>
       {step === 0 && <><h3>Welcome to Mission Control</h3><p>One queue, five agent roles, verification gates. Agents propose and execute; the system verifies; you touch gates only. Doctrine: limit NOW to three products and finish them.</p></>}
-      {step === 1 && <><h3>Connect GitHub + Vercel</h3><p>GitHub (kmkirk83) and Vercel (kmkirk83s-projects) are already connected via connectors. Workflow-file writes 403 through the GitHub App — those route through browser edit. Composio needs an ak_ platform key before it verifies.</p>
-        <div className="row"><span className="chip green" tabIndex={0} data-tip="Connector verified">GitHub connected</span><span className="chip green" tabIndex={0} data-tip="Connector verified">Vercel connected</span><span className="chip red" tabIndex={0} data-tip="Stored key returns 401">Composio 401</span></div></>}
+      {step === 1 && <><h3>Connect GitHub + Vercel</h3><p>GitHub (kmkirk83) and Vercel (kmkirk83s-projects) are already connected via connectors. Workflow-file writes 403 through the GitHub App — those route through browser edit. Composio GitHub is connected (ak_ key verified 2026-12-22); set COMPOSIO_API_KEY in Vercel to enable swarm sessions.</p>
+        <div className="row"><span className="chip green" tabIndex={0} data-tip="Connector verified">GitHub connected</span><span className="chip green" tabIndex={0} data-tip="Connector verified">Vercel connected</span><span className="chip green" tabIndex={0} data-tip="GitHub ACTIVE under poppa-key">Composio connected</span></div></>}
       {step === 2 && <><h3>Add your first project</h3>
         <label className="field">Name<input value={proj.name} onChange={(e) => setProj({ ...proj, name: e.target.value })} placeholder="e.g. Kyzen" /></label>
         <label className="field">Repo<input value={proj.repo} onChange={(e) => setProj({ ...proj, repo: e.target.value })} placeholder="kmkirk83/kyzen" /></label>

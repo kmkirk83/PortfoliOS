@@ -12,7 +12,7 @@ export default function Settings() {
       <label className="field">GitHub account<input defaultValue="kmkirk83" /></label>
       <label className="field">Timezone<input defaultValue="America/Los_Angeles" /></label></div>
     <h2>Connected accounts</h2><div className="card">
-      {[["GitHub","kmkirk83 — connected","green"],["Vercel","kmkirk83s-projects — connected","green"],["Instagram","@mynailstudiovip — connected","green"],["Shopify","CA EBIKES DIRECT (not Nail'd Nails)","yellow"],["Composio","Key stored, 401 — needs ak_ platform key","red"]].map(([n,d,s])=>(
+      {[["GitHub","kmkirk83 — connected","green"],["Vercel","kmkirk83s-projects — connected","green"],["Instagram","@mynailstudiovip — connected","green"],["Shopify","CA EBIKES DIRECT (not Nail'd Nails)","yellow"],["Composio","GitHub ACTIVE under poppa-key (ak_ key verified 2026-12-22)","green"]].map(([n,d,s])=>(
       <div className="toggle" key={n}><span data-tip={d} tabIndex={0}><b>{n}</b> — {d}</span><span className={`chip ${s}`}>{s.toUpperCase()}</span></div>))}</div>
     <h2>Notifications</h2><div className="card">
       <T k="gates" label="Gate inbox alerts" tip="Yellow/Red items needing a tap" />
@@ -22,7 +22,7 @@ export default function Settings() {
       <button className="btn" data-tip="Toggle light / dark" onClick={() => document.body.classList.toggle("light")}>Toggle light/dark</button></div></div>
     <h2>API keys</h2><div className="card">
       <p>Keys are never entered or shown here. Credentials live in the Secure Vault / connector store and are referenced by name only (ADR-004).</p>
-      {[["OPENAI_API_KEY / Groq","Set in Vercel env — operator step"],["Composio ak_ key","Replace via secure entry link"],["DATABASE_URL","Not provisioned yet"]].map(([n,d])=>(
+      {[["OPENAI_API_KEY / Groq","Set in Vercel env — operator step"],["COMPOSIO_API_KEY","Set ak_ key in Vercel env to enable swarm sessions"],["DATABASE_URL","Not provisioned yet"]].map(([n,d])=>(
       <div className="toggle" key={n}><span data-tip={d} tabIndex={0}><b>{n}</b></span><span className="chip">placeholder</span></div>))}</div>
   </div>);
 }
