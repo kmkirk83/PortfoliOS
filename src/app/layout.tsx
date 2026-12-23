@@ -1,14 +1,28 @@
 import type { ReactNode } from "react";
-export const metadata = { title: "PortfolioOS", description: "Portfolio control plane" };
-export default function RootLayout({ children }: { children: ReactNode }) {
+import "./globals.css";
+import registry from "@/data/registry.json";
+import { BLOCKERS, TASKS } from "@/data/mission";
+import { Sidebar, Crumbs, Palette } from "@/components/nav";
+import { AvatarMenu } from "@/components/avatar";
+import { auth } from "@/auth";
+export const metadata = { title: "PortfoliOS Mission Control", description: "Agent swarm control plane for kmkirk83 portfolio" };
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const session = await auth().catch(() => null);
+  const active = registry.filter((r) => r.status.startsWith("ACTIVE")).length;
+  const queued = TASKS.filter((t) => t.state === "queued" || t.state === "running").length;
   return (
-    <html lang="en">
-      <body style={{ fontFamily: "system-ui, sans-serif", margin: 0, background: "#0b0f14", color: "#e6edf3" }}>
-        <header style={{ padding: "16px 24px", borderBottom: "1px solid #223" }}>
-          <strong>PortfolioOS</strong> <span style={{ opacity: 0.6 }}>— kmkirk83 control plane</span> <a href="/sales" style={{ marginLeft: 20, color: "#79c0ff" }}>Sales Engine</a>
-        </header>
-        <main style={{ padding: 24 }}>{children}</main>
-      </body>
-    </html>
+    <html lang="en"><body><div className="shell"><Sidebar /><div className="content"><Palette />
+      <header className="topbar">
+        <div className="brand" data-tip="Agent swarm control plane">MISSION CONTROL</div>
+        
+        <div className="stats">
+          <div className="stat" data-tip="Repositories in registry snapshot">Repos<b>{registry.length}</b></div>
+          <div className="stat" data-tip="Repos with ACTIVE status">Active<b>{active}</b></div>
+          <div className="stat" data-tip="Open blockers needing action">Live blockers<b>{BLOCKERS.length}</b></div>
+          <div className="stat" data-tip="Queued + running mission tasks">Queue depth<b>{queued}</b></div>
+        <AvatarMenu user={session?.user?.name ?? session?.user?.email} /></div>
+      </header>
+      <Crumbs /><main>{children}</main>
+      <footer>Snapshot mode: rendered from governance files (PROJECT_REGISTRY.md · GLOBAL_EXECUTION_QUEUE.md · BLOCKERS.md). Live DB sync pending DATABASE_URL + auth. Agents propose, system verifies, operator touches gates only.</footer></div></div></body></html>
   );
 }
