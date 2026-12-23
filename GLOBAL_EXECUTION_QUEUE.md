@@ -12,3 +12,5 @@ Ordered; top item is next. Updated 2026-12-22.
 | 6 | PortfolioOS | Provision Postgres; migrate; worker deploy (dashboard LIVE snapshot mode 2026-12-22) | Operator (DB) + agent | Credential |
 | 7 | Portfolio | Triage remaining 13 UNTRIAGED repos; archive duplicates (15 triaged cycle 2) | Agent + operator sign-off | Sign-off |
 | 8 | Kyzen | Executor guardrails: PR-only, no direct main pushes; delete dead Auto Approve workflow | Agent | Workflow permission |
+
+<!-- 2026-12-22 health sweep complete; queue order unchanged. New: fix/delete kyzen auto-approve.yml via browser; review PortfoliOS PR #13. -->
