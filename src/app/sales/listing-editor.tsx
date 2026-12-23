@@ -16,8 +16,9 @@ export default function ListingEditor({ listing, onSaved }: { listing: ListingDr
   const [monthlyTraffic, setMonthlyTraffic] = useState(listing.monthlyTraffic?.toString() ?? "");
   const [evidence, setEvidence] = useState((listing.financialEvidence ?? []).join("\n"));
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
   async function save() {
-    setSaving(true);
+    setSaving(true); setError("");
     try {
       const res = await fetch(`/api/sales/${listing.id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         title, summary, description, category,
@@ -28,7 +29,7 @@ export default function ListingEditor({ listing, onSaved }: { listing: ListingDr
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not save draft.");
       onSaved("Listing draft saved.");
-    } catch (e) { onSaved(e instanceof Error ? e.message : "Could not save draft."); }
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not save draft."); }
     finally { setSaving(false); }
   }
   const inputStyle = { display: "block", width: "100%", boxSizing: "border-box" as const, margin: "6px 0 12px", padding: 10, background: "#0b0f14", color: "#e6edf3", border: "1px solid #394858", borderRadius: 6 };
@@ -48,7 +49,8 @@ export default function ListingEditor({ listing, onSaved }: { listing: ListingDr
       </div>
       <label style={labelStyle}>Evidence references (one URL or document reference per line; required for financial/traffic metrics)<textarea value={evidence} onChange={e => setEvidence(e.target.value)} rows={3} placeholder="https://…" style={inputStyle}/></label>
       <button disabled={saving || listing.approvalStatus === "APPROVED_TO_PUBLISH"} onClick={save} style={{ background: "#238636", color: "white", border: 0, borderRadius: 8, padding: "10px 14px", cursor: "pointer" }}>{saving ? "Saving…" : "Save draft"}</button>
-      {listing.approvalStatus === "APPROVED_TO_PUBLISH" && <p style={{ color: "#d29922", fontSize: 12 }}>This draft is approved for handoff. Editing is locked to preserve the approved version.</p>}
+      {error && <p role="alert" style={{ color: "#f85149", fontSize: 13 }}>{error}</p>}
+      {listing.approvalStatus === "APPROVED_TO_PUBLISH" && <p style={{ color: "#d29922", fontSize: 12 }}>This draft is approved for handoff. Editing is locked to preserve the approved version; withdraw approval to edit.</p>}
     </div>
   </details>;
 }
