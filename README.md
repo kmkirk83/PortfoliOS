@@ -37,8 +37,8 @@ Open `/sales` to review portfolio sale candidates and generate internal Flippa l
 ## Deploy
 - Dashboard: Vercel (root = this repo). Set env vars from `.env.example`.
 - Worker: any Node host / Docker (`Dockerfile` provided); run `npm run worker`.
-- CI: copy `docs/ci-workflow.yml` to `.github/workflows/ci.yml` manually
-  (GitHub App lacks workflow-file permission — see BLOCKERS.md).
+- CI: `.github/workflows/ci.yml` on main (PortfolioOS CI). `docs/ci-workflow.yml`
+  is a reference copy only — do not copy it over the live workflow.
 
 ## Safety
 No secrets in git (credential references only), no live financial transactions
