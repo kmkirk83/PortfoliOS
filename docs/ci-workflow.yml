@@ -1,5 +1,6 @@
-# MANUAL ADD REQUIRED: GitHub App lacks workflow-file permission (403).
-# Copy this file to .github/workflows/ci.yml via GitHub web editor.
+# Reference copy only — the live workflow is .github/workflows/ci.yml on main
+# (superset: pinned actions, prisma validate). Do not copy this file over it.
+# Kept for history; edit .github/workflows/ci.yml for CI changes.
 name: CI
 on:
   push: { branches: [main] }
