@@ -10,9 +10,9 @@ export function AvatarMenu({ user }: { user?: string | null }) {
   }, []);
   const theme = () => { document.body.classList.toggle("light"); setOpen(false); };
   return (<div className="avatar-wrap" ref={ref}>
-    <button className="avatar" aria-haspopup="menu" aria-expanded={open} data-tip={user ? `Account — ${user}` : "Account — not signed in (snapshot mode)"} onClick={() => setOpen(!open)}>{user ? user.slice(0,2).toUpperCase() : "PK"}</button>
+    <button className="avatar" aria-haspopup="menu" aria-expanded={open} data-tip={user ? `Account — ${user}` : "Account — not signed in — OAuth env pending"} onClick={() => setOpen(!open)}>{user ? user.slice(0,2).toUpperCase() : "PK"}</button>
     {open && <div className="avatar-menu" role="menu">
-      <div className="head"><b>{user ?? "Poppa Key"}</b><span>{user ? "signed in via OAuth" : "not signed in · snapshot mode"}</span></div>
+      <div className="head"><b>{user ?? "Poppa Key"}</b><span>{user ? "signed in via OAuth" : "not signed in · OAuth env pending"}</span></div>
       <a href="/system/settings" role="menuitem" data-tip="Profile and preferences">Profile</a>
       <a href="/system/settings" role="menuitem" data-tip="Accounts, notifications, keys">Account settings</a>
       <a href="/onboarding" role="menuitem" data-tip="Re-run guided setup">Re-run onboarding</a>

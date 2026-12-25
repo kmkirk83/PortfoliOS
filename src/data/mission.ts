@@ -1,30 +1,30 @@
-// Snapshot of governance state, 2026-12-22. Source of truth remains the
-// Markdown files in repo root until Postgres + auth land (ADR-005).
-export const SNAPSHOT_DATE = "2026-12-22";
+// Governance state verified 2026-12-24. Production live — database configured;
+// Composio/OAuth env pending. Source of truth: Markdown files in repo root.
+export const SNAPSHOT_DATE = "2026-12-24";
 export type Gate = "green" | "yellow" | "red";
 export type TaskState = "queued" | "running" | "verifying" | "blocked" | "done";
 export interface MissionTask { id:number; project:string; title:string; owner:string; gate:Gate; state:TaskState; evidence?:string }
 export const TASKS: MissionTask[] = [
- {id:1,project:"Kyzen",title:"First live measurement run (Groq free tier via PR #80 OPENAI_BASE_URL)",owner:"Engineer → Verifier",gate:"yellow",state:"running",evidence:"Schema drift fixed 2026-12-22; runs persist, mock fallback until Groq env set"},
+ {id:1,project:"Kyzen",title:"Live measurement achieved (Gemini, 5 persisted runs) — Jan 5 demand test next",owner:"Engineer → Verifier",gate:"yellow",state:"done",evidence:"gemini-3.5-flash-lite via OpenAI-compatible endpoint; scores 74–95; other engines not_configured, never simulated; v0.4.0"},
  {id:2,project:"Kyzen",title:"Demand test execution (PR #70 rule: 10 prospects, ≥2 paid pilots or ≥5 WTP calls)",owner:"Chief",gate:"red",state:"queued",evidence:"Brief ready; operator sends outreach"},
  {id:3,project:"Nail'd Nails",title:"Create Shopify store, install Loop, recreate $29/$59/$99 tiers",owner:"Scout + operator",gate:"red",state:"blocked",evidence:"Operator billing step; Oct state must be re-verified"},
  {id:4,project:"CartVerity",title:"Stripe keys, publish, daily scan on",owner:"Engineer + operator",gate:"red",state:"blocked",evidence:"Operator keys"},
- {id:5,project:"Kyzen",title:"PR #79 update: merge main (9 conflicts), CI green, preview QA — demo-login gate must clear before merge",owner:"Engineer → Verifier",gate:"yellow",state:"queued",evidence:"Hard security gate recorded 2026-12-22"},
- {id:6,project:"PortfoliOS",title:"Provision Postgres + auth; Prisma validation in CI; exit snapshot mode",owner:"Engineer + operator",gate:"yellow",state:"queued"},
+ {id:5,project:"Kyzen",title:"Tokenized public audit share link",owner:"Engineer → Verifier",gate:"yellow",state:"queued",evidence:"PR #79 closed superseded 2026-12-23; demo-login gate not waived for that lineage"},
+ {id:6,project:"PortfoliOS",title:"Composio/OAuth env paste + redeploy",owner:"Engineer + operator",gate:"yellow",state:"queued",evidence:"Production health ok, database configured; COMPOSIO_API_KEY + AUTH_SECRET + one OAuth provider pending"},
  {id:7,project:"PortfoliOS",title:"Mission Control GUI: /mission board, /agents roster, /gates inbox",owner:"Engineer",gate:"green",state:"verifying",evidence:"This PR"},
  {id:8,project:"Kyzen",title:"Executor guardrails: PR-only, no direct main pushes, stale-claims fix",owner:"Hardener",gate:"yellow",state:"queued",evidence:"Auto Approve deleted 2026-12-22 (092069b)"},
  {id:9,project:"Portfolio",title:"Archive candidates sign-off list (nothing archived without operator)",owner:"Scout",gate:"red",state:"queued",evidence:"Triage complete: zero UNTRIAGED in registry docs"},
 ];
 export interface Blocker { title:string; project:string; needs:string; since:string }
 export const BLOCKERS: Blocker[] = [
- {title:"No working live LLM provider (OpenAI key errors silently → mock)",project:"Kyzen",needs:"Groq free key + 3 env vars in Vercel",since:"2026-12-22"},
- {title:"Shopify store not created; Loop not installed",project:"Nail'd Nails",needs:"Operator account/billing",since:"2026-10-20"},
+ {title:"Trial store claimed — Dec 27 activation decision; Loop + Base44 check next",project:"Nail'd Nails",needs:"Card/PayPal activation ($1/mo from Dec 27, 2026 ×3, then $39/mo)",since:"2026-12-24"},
  {title:"Base44 paying-subscriber status unknown",project:"Nail'd Nails",needs:"Operator Base44 check",since:"2026-10-20"},
- {title:"Stripe credentials + publish",project:"CartVerity",needs:"Operator keys",since:"2026-10-17"},
+ {title:"Live Stripe catalog verified ($19/$39/$79) — test-mode wiring + webhook next",project:"CartVerity",needs:"Test-mode keys + signed webhook lifecycle",since:"2026-12-24"},
  {title:"GitHub App lacks workflow-file permission (403)",project:"Portfolio-wide",needs:"Browser edit as operator",since:"2026-12-15"},
- {title:"No Postgres/auth — dashboard snapshot mode",project:"PortfoliOS",needs:"DATABASE_URL + auth",since:"2026-12-22"},
+ {title:"Composio/OAuth env paste + redeploy (PortfoliOS)",project:"PortfoliOS",needs:"COMPOSIO_API_KEY, AUTH_SECRET, one OAuth provider in Vercel",since:"2026-12-24"},
+ {title:"Warm-name swap + Jan 5 sends (Kyzen)",project:"Kyzen",needs:"Operator warm names; sends from own accounts",since:"2026-12-24"},
+ {title:"Tokenized public audit share link (Kyzen)",project:"Kyzen",needs:"Build + verify",since:"2026-12-24"},
  {title:"Walkthrough video + Acquire listing",project:"Kyzen",needs:"Operator recording/posting",since:"2026-12-16"},
- {title:"PR #79 demo-login security gate",project:"Kyzen",needs:"Disable/gate demo login in prod before merge",since:"2026-12-22"},
 ];
 export interface AgentRole { name:string; job:string; writes:string; concurrency:string; status:"active"|"idle"|"scheduled"; assignment:string }
 export const AGENTS: AgentRole[] = [
@@ -36,11 +36,11 @@ export const AGENTS: AgentRole[] = [
 ];
 export const GATES = [
  {cls:"green" as Gate,label:"Green — autonomous",desc:"Scouting, branch+PR, docs, merge after Verifier + green CI. Chief reports after.",items:["Mission Control GUI PR","Dependabot superseded closures with evidence"]},
- {cls:"yellow" as Gate,label:"Yellow — approval card",desc:"GitHub writes, Vercel env/deploy, idempotent schema changes, auth/billing/schema merges.",items:["Kyzen PR #80 merge + Groq env","PR #79 merge (after demo-login gate)"]},
- {cls:"red" as Gate,label:"Red — operator only",desc:"Credentials, billing, publishing, archive/delete, price negotiation, merging past a security gate.",items:["Groq key creation","Shopify store + Loop billing","CartVerity Stripe keys","Demand-test outreach sending","Repo archive sign-off"]},
+ {cls:"yellow" as Gate,label:"Yellow — approval card",desc:"GitHub writes, Vercel env/deploy, idempotent schema changes, auth/billing/schema merges.",items:["Kyzen audit share-link PR","PortfoliOS Composio/OAuth env + redeploy"]},
+ {cls:"red" as Gate,label:"Red — operator only",desc:"Credentials, billing, publishing, archive/delete, price negotiation, merging past a security gate.",items:["Shopify activation billing","CartVerity live-mode switch","Demand-test outreach sending","Repo archive sign-off"]},
 ];
 export const NOW_THREE = [
- {name:"Kyzen",repo:"kyzen",status:"Live run pending Groq key",chip:"P0"},
- {name:"Nail'd Nails",repo:"nail-studio",status:"Shopify + Loop not started",chip:"P1"},
- {name:"CartVerity",repo:"cartverity2",status:"Awaiting Stripe keys",chip:"P2"},
+ {name:"Kyzen",repo:"kyzen",status:"Live measurement achieved (Gemini, 5 persisted runs) — Jan 5 demand test next",chip:"P0"},
+ {name:"Nail'd Nails",repo:"nail-studio",status:"Trial store claimed — Dec 27 activation decision; Loop + Base44 check next",chip:"P1"},
+ {name:"CartVerity",repo:"cartverity2",status:"Live Stripe catalog verified ($19/$39/$79) — test-mode wiring + webhook next",chip:"P2"},
 ];

@@ -10,7 +10,7 @@ export default function Overview() {
   for (const r of registry) byStatus.set(r.status, (byStatus.get(r.status) ?? 0) + 1);
   return (<div>
     <h1>Portfolio overview</h1>
-    <p className="sub">{registry.length} repositories inventoried {SNAPSHOT_DATE}. <SnapshotBadge /></p>
+    <p className="sub">{registry.length} repositories inventoried 2026-12-22. State verified {SNAPSHOT_DATE}. <SnapshotBadge /></p>
     <h2>NOW three — revenue proof first</h2>
     <div className="grid">{NOW_THREE.map((p) => (
       <div className="card" key={p.name}><h3>{p.name}</h3><p>{p.status}</p>

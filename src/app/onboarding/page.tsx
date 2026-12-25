@@ -7,7 +7,7 @@ export default function Onboarding() {
   const [proj, setProj] = useState({ name: "", repo: "", stack: "Next.js + TypeScript", priority: "P1" });
   const next = () => setStep(Math.min(step + 1, STEPS.length - 1)); const back = () => setStep(Math.max(step - 1, 0));
   return (<div style={{ maxWidth: 720 }}>
-    <h1>Onboarding</h1><p className="sub">Guided setup. Local state only — nothing is saved server-side in snapshot mode.</p>
+    <h1>Onboarding</h1><p className="sub">Guided setup. Local state only — nothing is saved server-side yet.</p>
     <div className="progress" data-tip={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}><div style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
     <div className="steps-dots">{STEPS.map((s, i) => <span key={s} className={i <= step ? "on" : ""} data-tip={s} tabIndex={0} />)}</div>
     <div className="card step" key={step} style={{ marginTop: 18 }}>
