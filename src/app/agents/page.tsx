@@ -16,7 +16,7 @@ export default function Agents() {
   return (<div>
     <h1>Swarm Roster</h1>
     <p className="sub"><span className="chip blue" tabIndex={0} data-tip="Live from /api/composio/state">{comp}</span></p>
-    <p className="sub">One agent = one role = one task. Kill switch is UI state in snapshot mode; it binds to AgentConfig.disabled once Postgres lands.</p>
+    <p className="sub">One agent = one role = one task. Kill switch is UI state; it binds to AgentConfig.disabled once Composio/OAuth env lands.</p>
     <div className="grid">{AGENTS.map((a) => {
       const disabled = !!off[a.name];
       return (<div className="card" key={a.name} style={disabled ? { opacity: 0.55 } : undefined}>

@@ -23,6 +23,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <AvatarMenu user={session?.user?.name ?? session?.user?.email} /></div>
       </header>
       <Crumbs /><main>{children}</main>
-      <footer>Snapshot mode: rendered from governance files (PROJECT_REGISTRY.md · GLOBAL_EXECUTION_QUEUE.md · BLOCKERS.md). Live DB sync pending DATABASE_URL + auth. Agents propose, system verifies, operator touches gates only.</footer></div></div></body></html>
+      <footer>51 repositories inventoried 2026-12-22. Production live — database configured; Composio/OAuth env pending. Governance: PROJECT_REGISTRY.md · GLOBAL_EXECUTION_QUEUE.md · BLOCKERS.md. Agents propose, system verifies, operator touches gates only.</footer></div></div></body></html>
   );
 }

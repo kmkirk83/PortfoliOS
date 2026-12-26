@@ -6,7 +6,7 @@ export default function Settings() {
     <div className="toggle"><span data-tip={tip} tabIndex={0}>{label}</span>
     <button className="btn" data-tip={notif[k] ? "Turn off" : "Turn on"} onClick={() => setNotif({ ...notif, [k]: !notif[k] })}>{notif[k] ? "On" : "Off"}</button></div>);
   return (<div style={{ maxWidth: 760 }}><h1>Account Settings</h1>
-    <p className="sub">Local state in snapshot mode — no server persistence until Postgres + auth.</p>
+    <p className="sub">Production live — database configured; Composio/OAuth env pending.</p>
     <h2>Profile</h2><div className="card">
       <label className="field">Display name<input defaultValue="Poppa Key" /></label>
       <label className="field">GitHub account<input defaultValue="kmkirk83" /></label>
@@ -22,7 +22,7 @@ export default function Settings() {
       <button className="btn" data-tip="Toggle light / dark" onClick={() => document.body.classList.toggle("light")}>Toggle light/dark</button></div></div>
     <h2>API keys</h2><div className="card">
       <p>Keys are never entered or shown here. Credentials live in the Secure Vault / connector store and are referenced by name only (ADR-004).</p>
-      {[["OPENAI_API_KEY / Groq","Set in Vercel env — operator step"],["COMPOSIO_API_KEY","Set ak_ key in Vercel env to enable swarm sessions"],["DATABASE_URL","Not provisioned yet"]].map(([n,d])=>(
+      {[["Kyzen Gemini key","Set in kyzen-demo Vercel env — live runs verified"],["COMPOSIO_API_KEY","Set ak_ key in Vercel env to enable swarm sessions"],["DATABASE_URL","Configured in production"]].map(([n,d])=>(
       <div className="toggle" key={n}><span data-tip={d} tabIndex={0}><b>{n}</b></span><span className="chip">placeholder</span></div>))}</div>
   </div>);
 }

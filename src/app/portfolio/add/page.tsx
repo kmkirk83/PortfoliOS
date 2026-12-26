@@ -3,7 +3,7 @@ import { useState } from "react";
 export default function AddProject() {
   const [f, setF] = useState({ name: "", repo: "", stack: "Next.js + TypeScript", priority: "P1" }); const [added, setAdded] = useState<string[]>([]);
   return (<div style={{ maxWidth: 640 }}><h1>Add project</h1>
-    <p className="sub">Registers into local state only in snapshot mode — add the row to PROJECT_REGISTRY.md to persist.</p>
+    <p className="sub">Registers into local state — add the row to PROJECT_REGISTRY.md to persist.</p>
     <div className="card">
       <label className="field">Name<input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Project name" /></label>
       <label className="field">Repo<input value={f.repo} onChange={(e) => setF({ ...f, repo: e.target.value })} placeholder="kmkirk83/repo" /></label>
